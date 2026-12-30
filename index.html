@@ -1,14 +1,33 @@
+
+
+<!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=1200">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>New Year</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        :root{
+            --image-ratio: 2688 / 1512;
+            --text-width: 40%;            
+            --text-size: 2.6cqw;        
+            --page-color: #f1e6d8;         
+        }
         body{
-            background-image: url('image.jpeg');
-            background-repeat: no-repeat;
-            background-size: contain;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            background-color: var(--page-color);
+        }
+        .card{
+            width: min(100vw, 100vh * var(--image-ratio));
+            width: min(100vw, 100dvh * var(--image-ratio));
+            aspect-ratio: var(--image-ratio);
+            background: url('image.jpeg') center / 100% 100% no-repeat;
+            container-type: inline-size;
         }
         .snow{
   position: fixed;
@@ -39,38 +58,43 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .snow-far,
-.snow-near {
+      .snow {
         animation: none;
         display: none;
       }
     }
 
     .label{
-    align-items: center;
+    width: var(--text-width);
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     text-align: center;
-    padding: 24px;
-    box-sizing: border-box;
   }
     .text{
-    color: #2b2118;
-    font-size: clamp(20px, 3vw, 34px);
+    margin: 0;
+    color: #3a1d00;
+    font-size: var(--text-size);
+    line-height: 1.5;
   }
     </style>
 </head>
 <body>
     <div class="snow" aria-hidden="true"></div>
+    <div class="card">
     <div class="label">
   <p class="text">З Новим Роком, Лізо! ❤️</p>
   <p class="text">Бажаю тобі, щоби в 2027 ти була щасливою та радісною,</p>
-  <p class="text">побільше посміхалася: я впевнений, </p>
+  <p class="text">побільше посміхалася: я впевнений,</p>
   <p class="text"> що для цього буде багато приводів.</p>
   <p class="text"> Бажаю, щоби навколо були люди, з якими тобі приємно,</p>
   <p class="text"> щоб ти почувалася в безпеці та щоб нарешті настав мир. </p>
   <p class="text"> Я знаю, що в новому році </p>
-  <p class="text"> ти будеш крутою, як і завжди. </p>
-  <p class="text">    Макс </p>
+  <p class="text">ти будеш крутою, як і завжди.</p>
+  <p class="text">  Макс  </p>
 </div>
-</details>
+</div>
 </body>
 </html>
